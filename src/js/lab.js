@@ -119,7 +119,6 @@ export function initLab({ isMobile, reduceMotion }) {
     if (item === current) return;
     if (current) stop(current);
     current = item;
-    list.classList.toggle('has-focus', Boolean(item));
     if (item) {
       start(item);
       reveal(item);
@@ -155,8 +154,33 @@ export function initLab({ isMobile, reduceMotion }) {
     onLeaveBack: () => activate(null),
   });
 
+  // --- Celular: brilho e tamanho acompanham o dedo (vai acendendo perto do meio) ---
+  let focusTrigger;
+  if (isMobile) {
+    const setFocus = () => {
+      const middle = window.innerHeight / 2;
+      const pitch = items.length > 1
+        ? items[1].el.offsetTop - items[0].el.offsetTop
+        : items[0].el.offsetHeight;
+      items.forEach(({ el }) => {
+        const box = el.getBoundingClientRect();
+        const t = gsap.utils.clamp(0, 1, 1 - Math.abs(box.top + box.height / 2 - middle) / pitch);
+        el.style.setProperty('--focus', (t * t * (3 - 2 * t)).toFixed(3));
+      });
+    };
+    focusTrigger = ScrollTrigger.create({
+      trigger: list,
+      start: 'top bottom',
+      end: 'bottom top',
+      onUpdate: setFocus,
+      onRefresh: setFocus,
+    });
+  }
+
   return () => {
     trigger.kill();
+    focusTrigger?.kill();
+    items.forEach(({ el }) => el.style.removeProperty('--focus'));
     revealTriggers.forEach((t) => t.kill());
     loader.disconnect();
     activate(null);

@@ -223,18 +223,11 @@
 
 /* --- Celular: o estudo ativo fica em foco, os outros apagam --- */
 @media (max-width: 767px) {
+  /* --focus (0 a 1) vem do lab.js e acompanha a rolagem: 1 = card no meio da tela */
   .lab.is-interactive .lab__item {
-    transition: opacity 0.5s var(--ease-out), transform 0.5s var(--ease-out);
-  }
-
-  .lab.is-interactive .lab__list.has-focus .lab__item {
-    opacity: 0.35;
-    transform: scale(0.94);
-  }
-
-  .lab.is-interactive .lab__list.has-focus .lab__item.is-active {
-    opacity: 1;
-    transform: none;
+    --focus: 1;
+    opacity: calc(0.35 + 0.65 * var(--focus));
+    transform: scale(calc(0.94 + 0.06 * var(--focus)));
   }
 }
 
