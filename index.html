@@ -160,8 +160,20 @@
             <h2 class="works__title" data-title-reveal id="works-title">Trabalhos</h2>
           </header>
 
-          <!-- Com 2 ou mais cases, tire a classe works__grid--single -->
-          <div class="works__grid works__grid--single">
+          <!-- O primeiro card (work-card--featured) ocupa a largura toda; os outros ficam lado a lado -->
+          <div class="works__grid">
+            <article class="work-card work-card--featured">
+              <a data-umami-event="case-andressa" class="work-card__link" href="/trabalhos/andressa-campos/">
+                <figure class="work-card__media" data-pixel-reveal>
+                  <img class="work-card__img" src="/images/andressa/card-andressa.webp" alt="Site da arquiteta Andressa Campos no computador e no celular: a abertura com o ambiente pronto de uma cozinha e a planta humanizada" width="1600" height="900" loading="lazy">
+                </figure>
+                <div class="work-card__info">
+                  <h3 class="work-card__name">Andressa Campos</h3>
+                  <span class="work-card__tag">Site · Arquitetura</span>
+                </div>
+              </a>
+            </article>
+
             <article class="work-card">
               <a data-umami-event="case-raiz" class="work-card__link" href="/trabalhos/raiz/">
                 <figure class="work-card__media" data-pixel-reveal>
@@ -170,6 +182,18 @@
                 <div class="work-card__info">
                   <h3 class="work-card__name">Raíz</h3>
                   <span class="work-card__tag">PWA · Produto próprio</span>
+                </div>
+              </a>
+            </article>
+
+            <article class="work-card">
+              <a data-umami-event="case-piscina" class="work-card__link" href="https://piscinaverde.netlify.app/" target="_blank" rel="noopener">
+                <figure class="work-card__media" data-pixel-reveal>
+                  <img class="work-card__img" src="/images/piscina/card-piscina.webp" alt="Landing page do guia Piscina Verde Nunca Mais no computador e no celular, com fundo de água azul e o botão laranja de compra" width="1600" height="1200" loading="lazy">
+                </figure>
+                <div class="work-card__info">
+                  <h3 class="work-card__name">Piscina Verde Nunca Mais <span class="work-card__external" aria-hidden="true">↗</span><span class="sr-only">(abre o site em outra aba)</span></h3>
+                  <span class="work-card__tag">Landing page · Produto próprio</span>
                 </div>
               </a>
             </article>

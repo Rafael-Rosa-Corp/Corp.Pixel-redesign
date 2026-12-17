@@ -490,3 +490,102 @@
 .case-next__link:hover {
   color: var(--c-text);
 }
+
+/* ============================================================
+   ANDRESSA CAMPOS
+   ============================================================ */
+
+/* Cores da cliente no palco e nas molduras */
+.case--andressa {
+  --case-cream: #EAE3D8;
+  --case-ink: #302E33;
+  --case-shadow: rgba(88, 70, 58, 0.38);
+  --case-browser-bar: #F4F0E9;
+  --case-browser-dot: #CFC6B8;
+}
+
+/* Nome comprido: o título não pode estourar a tela */
+.case-hero__title--long {
+  font-size: clamp(3rem, 1.2rem + 9vw, 10rem);
+  overflow-wrap: anywhere;
+}
+
+/* --- NAVEGADOR (moldura das telas de computador) --- */
+.case-browser {
+  position: relative;
+  margin: 0;
+  width: 100%;
+  overflow: hidden;
+  background: var(--case-browser-bar);
+  border-radius: clamp(0.5rem, 0.4rem + 0.4vw, 0.875rem);
+  box-shadow:
+    0 2.5rem 5rem -2rem var(--case-shadow),
+    0 0.75rem 2rem -0.75rem var(--case-shadow);
+}
+
+.case-browser__bar {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.25rem, 0.2rem + 0.2vw, 0.5rem);
+  height: clamp(1.25rem, 1rem + 0.9vw, 2.25rem);
+  padding-inline: clamp(0.6rem, 0.4rem + 0.6vw, 1.1rem);
+}
+
+.case-browser__dot {
+  width: clamp(0.35rem, 0.3rem + 0.2vw, 0.6rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--case-browser-dot);
+}
+
+.case-browser__screen {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+/* --- PALCO DO TOPO: computador com o celular por cima, no canto --- */
+.case-hero__stage--devices {
+  display: block;
+  padding: var(--gap-l) var(--gap-m);
+}
+
+.case-devices {
+  position: relative;
+  width: 100%;
+  max-width: 68rem;
+  margin-inline: auto;
+  padding-right: 10%;
+  padding-bottom: 10%;
+}
+
+.case-devices .case-phone--device {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 26%;
+}
+
+@media (min-width: 768px) {
+  .case-hero__stage--devices {
+    padding: var(--gap-xl) var(--gap-l);
+  }
+}
+
+/* --- Tela de computador dentro de "O que o site faz" --- */
+.case-feature__media--browser .case-browser {
+  max-width: 44rem;
+}
+
+/* Endereço comprido: no celular ocupa a linha toda da ficha do topo */
+.case-hero__meta-item--wide {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 768px) {
+  .case-hero__meta-item--wide {
+    grid-column: auto;
+  }
+}
