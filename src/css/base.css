@@ -103,3 +103,39 @@ button {
 .pixel-reveal__canvas.is-hidden {
   visibility: hidden;
 }
+
+/* --- SETAS ---
+   Vetor no lugar dos caracteres ←, →, ↗ e ↓: nenhuma fonte do site tem
+   esses desenhos, e no iPhone eles viravam emoji. Do tamanho do texto,
+   na cor do texto, em qualquer aparelho. */
+.arrow {
+  display: inline-block;
+  width: 0.8em;
+  height: 0.8em;
+  vertical-align: -0.04em;
+  overflow: visible;
+  flex-shrink: 0;
+}
+
+/* O espaço vem da margem (em links flex, o espaço do texto some) */
+.arrow--right,
+.arrow--down {
+  margin-left: 0.25em;
+}
+
+.arrow--left {
+  margin-right: 0.25em;
+}
+
+/* A diagonal tem folga dentro do desenho: precisa de menos margem */
+.arrow--out {
+  margin-left: 0.12em;
+}
+
+.arrow__path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: butt;
+  stroke-linejoin: miter;
+}
