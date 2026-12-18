@@ -7,6 +7,9 @@ const ZONE = { start: 'top 70%', end: 'bottom 30%' };
 
 const REVEAL = { duration: 0.9, stagger: 0.08 };
 
+// Parallax do bloco (só desktop): a moldura do vídeo anda um pouco mais devagar que o texto
+const DRIFT = { yPercent: 10 };
+
 export function initLab({ isMobile, reduceMotion }) {
   const section = document.querySelector('.lab');
   const list = section.querySelector('.lab__list');
@@ -177,7 +180,23 @@ export function initLab({ isMobile, reduceMotion }) {
     });
   }
 
+  // --- Parallax do bloco (desktop): o vídeo fica inteiro; quem se desloca é a moldura ---
+  const driftTweens = isMobile ? [] : items.map(({ el }) => gsap.fromTo(
+    el.querySelector('.lab__media'),
+    { yPercent: -DRIFT.yPercent },
+    {
+      yPercent: DRIFT.yPercent,
+      ease: 'none',
+      scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: true },
+    }
+  ));
+
   return () => {
+    driftTweens.forEach((tween) => {
+      tween.scrollTrigger?.kill();
+      tween.kill();
+      gsap.set(tween.targets(), { clearProps: 'transform' });
+    });
     trigger.kill();
     focusTrigger?.kill();
     items.forEach(({ el }) => el.style.removeProperty('--focus'));
