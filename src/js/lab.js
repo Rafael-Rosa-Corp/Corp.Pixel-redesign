@@ -7,9 +7,6 @@ const ZONE = { start: 'top 70%', end: 'bottom 30%' };
 
 const REVEAL = { duration: 0.9, stagger: 0.08 };
 
-// Parallax: a imagem é 20% mais alta que a moldura e anda ±8% da própria altura
-const PARALLAX = { shift: 8 };
-
 export function initLab({ isMobile, reduceMotion }) {
   const section = document.querySelector('.lab');
   const list = section.querySelector('.lab__list');
@@ -180,28 +177,7 @@ export function initLab({ isMobile, reduceMotion }) {
     });
   }
 
-  // --- Parallax: imagem e vídeo andam dentro da moldura enquanto a página rola ---
-  section.classList.add('has-parallax');
-  const parallaxTweens = items.map(({ el }) => {
-    const media = el.querySelector('.lab__media');
-    return gsap.fromTo(
-      media.querySelectorAll('.lab__video, .lab__poster'),
-      { yPercent: -PARALLAX.shift },
-      {
-        yPercent: PARALLAX.shift,
-        ease: 'none',
-        scrollTrigger: { trigger: media, start: 'top bottom', end: 'bottom top', scrub: true },
-      }
-    );
-  });
-
   return () => {
-    parallaxTweens.forEach((tween) => {
-      tween.scrollTrigger?.kill();
-      tween.kill();
-      gsap.set(tween.targets(), { clearProps: 'transform' });
-    });
-    section.classList.remove('has-parallax');
     trigger.kill();
     focusTrigger?.kill();
     items.forEach(({ el }) => el.style.removeProperty('--focus'));
